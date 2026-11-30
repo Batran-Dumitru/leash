@@ -1,0 +1,20 @@
+{
+  "name": "leash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A child agent on a short leash: one secret, a deadline, and instant revocation, with 1Claw",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "node --env-file-if-exists=.env src/cli.ts setup",
+    "demo": "node --env-file-if-exists=.env src/cli.ts demo",
+    "demo:expire": "node --env-file-if-exists=.env src/cli.ts demo --expire",
+    "test": "node --test test/leash.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.63.6"
+  }
+}
