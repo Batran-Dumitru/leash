@@ -7,6 +7,11 @@ audit log shows the child's whole life.
 
 ![leash demo](docs/demo.gif)
 
+## Why I built this
+
+I wanted an agent to spawn helpers without handing them my keys, so I built a child agent that holds one secret for ten minutes.
+The lesson: children do not inherit the parent's policies, so the leash is just the child's own narrow allow. Expiry only stops new logins, so a token already issued keeps working until I deactivate the child, which revokes it at once.
+
 ## How 1Claw is used
 
 | What | File | 1Claw endpoint / feature |
