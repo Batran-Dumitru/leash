@@ -1,19 +1,20 @@
-# Records docs/demo.gif from a real run against the live 1Claw API: vhs docs/demo.tape
+# Records docs/demo.mp4 + docs/demo.gif from a real run against the live 1Claw API: vhs docs/demo.tape (from the repo root)
+Output docs/demo.mp4
 Output docs/demo.gif
-Set Shell "bash"
-Set FontSize 16
-Set Width 1180
-Set Height 560
-Set Padding 22
-Set TypingSpeed 40ms
+Set Shell bash
+Set FontSize 18
+Set Width 1280
+Set Height 720
+Set Padding 20
+Set TypingSpeed 25ms
 Set Theme "Catppuccin Mocha"
 
 Hide
-Type "export PS1='$ ' && clear" Enter
-Sleep 500ms
+Type "export PS1='> ' && clear" Enter
 Show
 
-Type "# a child agent gets ONE secret for 10 minutes; when the task is done, the leash is cut" Enter
-Sleep 800ms
+Type "# leash: a 1Claw child agent gets ONE secret for 10 minutes; when the task is done, the leash is cut" Enter
+Sleep 1s
 Type "npm run -s demo" Enter
-Sleep 16s
+Wait@60s
+Sleep 5s
