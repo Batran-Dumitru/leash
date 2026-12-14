@@ -9,8 +9,12 @@ audit log shows the child's whole life.
 
 ## Why I built this
 
-I wanted an agent to spawn helpers without handing them my keys, so I built a child agent that holds one secret for ten minutes.
-The lesson: children do not inherit the parent's policies, so the leash is just the child's own narrow allow. Expiry only stops new logins, so a token already issued keeps working until I deactivate the child, which revokes it at once.
+_Build log #04._
+
+- **Goal:** Let report-bot hand a task to a helper agent without handing over its own keys.
+- **Snag:** The child agent could read nothing. 1Claw children don't inherit the parent's policies.
+- **Fix:** Each child gets its own one-path allow and a 10-minute expiry. When the task is done I deactivate it: its live token is revoked at once, and the audit log shows the whole life.
+- **What I learned:** Expiry only stops new logins; a token already issued needs the explicit cut.
 
 ## How 1Claw is used
 
